@@ -1,37 +1,82 @@
-# Prediksi Kekuatan Tekan Beton dengan Regresi Linear Berganda
+# Concrete Strength Prediction Using Multiple Linear Regression
 
-## Deskripsi Proyek
-Proyek ini bertujuan untuk memprediksi kekuatan tekan beton (*Concrete Compressive Strength*) menggunakan metode **Multiple Linear Regression (Regresi Linear Berganda)**.
+## Project Overview
+This project aims to predict concrete compressive strength using **Multiple Linear Regression**. The analysis uses concrete composition variables and curing age to examine their relationship with concrete compressive strength.
 
-Analisis dilakukan dengan memanfaatkan beberapa komposisi material penyusun beton serta umur beton untuk mengetahui pengaruhnya terhadap kekuatan tekan beton.
+The project covers data preprocessing, exploratory data analysis (EDA), model development, statistical diagnostics, and model evaluation.
 
 ## Dataset
-Dataset yang digunakan adalah **Concrete Compressive Strength** yang bersumber dari UCI Machine Learning Repository (Yeh, 1998).
+- **Dataset:** Concrete Compressive Strength
+- **Source:** UCI Machine Learning Repository
+- **Original Study:** Yeh (1998)
+- **Alternative Source:** Kaggle – `sinamhd9/concrete-comprehensive-strength`
+- **Initial Observations:** 1,030
+- **Final Observations:** 1,005
 
-Dataset ini berisi informasi mengenai komposisi material beton dan kekuatan tekan yang dihasilkan.
+### Features
+The dataset contains eight predictor variables:
+- Cement
+- Blast Furnace Slag
+- Fly Ash
+- Water
+- Superplasticizer
+- Coarse Aggregate
+- Fine Aggregate
+- Age
 
-## Tujuan Analisis
-- Memahami karakteristik dan pola data melalui Exploratory Data Analysis (EDA).
-- Melakukan preprocessing untuk mempersiapkan data.
-- Membangun model prediksi menggunakan Regresi Linear Berganda.
-- Membandingkan model dengan variabel umur asli dan transformasi log(age).
-- Mengevaluasi performa model dan melakukan validasi silang.
+**Target Variable:** Concrete Compressive Strength (MPa).
 
-## Tahapan Pengerjaan
-1. Persiapan dan pemuatan data.
-2. Inspeksi awal.
-3. Pemeriksaan dan penghapusan data duplikat.
+## Project Workflow
+1. Data loading and preparation.
+2. Initial data inspection.
+3. Duplicate detection and removal.
 4. Exploratory Data Analysis (EDA).
-5. Preprocessing (outlier dan transformasi log(age)).
-6. Pembagian data latih dan data uji.
-7. Pemeriksaan multikolinearitas menggunakan Variance Inflation Factor (VIF).
-8. Pemodelan regresi linear dengan variabel asli.
-9. Pemodelan regresi linear dengan transformasi log(age).
-10. Evaluasi model dan diagnostik residual.
-11. Validasi silang 5-fold.
-12. Penyajian hasil analisis.
+5. Data preprocessing and outlier analysis.
+6. Train-test splitting (80:20).
+7. Multicollinearity analysis using VIF.
+8. Multiple Linear Regression modeling.
+9. Model evaluation and residual diagnostics.
+10. 5-Fold Cross-Validation.
+11. Statistical interpretation and reporting.
 
-## Tools & Libraries
+## Methodology
+- Multiple Linear Regression
+- Exploratory Data Analysis
+- Interquartile Range (IQR) for outlier detection
+- Variance Inflation Factor (VIF)
+- Residual diagnostics
+- 5-Fold Cross-Validation
+
+Outliers were identified but retained because the observations were considered valid laboratory measurements.
+
+## Model Evaluation
+
+The model was evaluated using an 80:20 train-test split.
+
+| Metric | Training Set | Testing Set |
+|---|---:|---:|
+| R² | 0.6098 | 0.5801 |
+| Adjusted R² | 0.6059 | 0.5626 |
+| RMSE | 10.0025 | 11.1922 |
+| MAE | 7.9606 | 8.8960 |
+
+### 5-Fold Cross-Validation
+
+| Metric | Average Score |
+|---|---:|
+| R² | 0.5939 |
+| RMSE | 10.3356 |
+| MAE | 8.2080 |
+
+## Key Findings
+- The dataset initially contained 1,030 observations, with 25 duplicate rows removed.
+- No missing values were found during initial inspection.
+- No predictor variable showed a VIF value above 10.
+- The model achieved an R² score of 0.5801 on the testing set.
+- Cement showed the strongest positive standardized coefficient among the predictor variables.
+- Residual diagnostics indicated heteroscedasticity based on the Breusch-Pagan test.
+
+## Tools & Technologies
 - Python
 - Google Colab
 - Pandas
@@ -41,20 +86,14 @@ Dataset ini berisi informasi mengenai komposisi material beton dan kekuatan teka
 - Scikit-learn
 - Statsmodels
 
-## Metode
-**Multiple Linear Regression**
+## Conclusion
+The Multiple Linear Regression model provides a baseline approach for predicting concrete compressive strength. The testing results indicate that the model explains approximately 58.01% of the variation in concrete strength.
 
-Evaluasi model dilakukan menggunakan metrik:
-- R² (Coefficient of Determination)
-- RMSE (Root Mean Squared Error)
-- MAE (Mean Absolute Error)
+Further improvements may include feature transformation, model refinement, and addressing residual heteroscedasticity.
 
-## Hasil dan Kesimpulan
-Bagian ini akan dilengkapi dengan hasil evaluasi model, perbandingan performa kedua model, serta kesimpulan berdasarkan hasil analisis.
-
-## Author
-Dewangga
+## Project Status
+Initial multiple linear regression model completed. Further model development and improvement are possible.
 
 ---
 
-*This project is part of my learning journey in data analytics and machine learning.*
+*Developed as part of a learning journey in Data Analytics and Statistical Modeling.*
