@@ -49,6 +49,20 @@ The dataset contains eight predictor variables:
 
 Outliers were identified but retained because the observations were considered valid laboratory measurements.
 
+## Data Visualizations
+
+### 1. Distribution of Concrete Compressive Strength
+![Histogram](images/01_histogram.png)
+
+### 2. Correlation Heatmap
+![Correlation Heatmap](images/02_heatmap_korelasi.png)
+
+### 3. Actual vs Predicted Values
+![Actual vs Predicted](images/06_aktual_vs_prediksi.png)
+
+### 4. Residual Diagnostics
+![Residual Diagnostics](images/07_diagnostik_residual.png)
+
 ## Model Evaluation
 
 The model was evaluated using an 80:20 train-test split.
